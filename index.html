@@ -1,0 +1,241 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Концепция серий и нумерации коллекционных купюр «Ноль рублей»&lt;/title&gt;
+&lt;style&gt;
+:root{--olive:#5c6b3c;--olive-dark:#3e4a28;--olive-light:#8a9a6b;--gold:#c9a84c;--gold-light:#e8d5a0;--gold-pale:#faf6e8;--bg:#fdfcf8;--text:#2c2c2c;--text-light:#5a5a5a;--border:#d4c9a8;--radius:8px;--shadow:0 2px 12px rgba(92,107,60,.1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Georgia','Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:17px;}
+header{background:linear-gradient(135deg,var(--olive-dark),var(--olive));color:#fff;padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;}
+header h1{font-size:1.75rem;font-weight:700;letter-spacing:.02em;max-width:800px;margin:0 auto .75rem;line-height:1.35;}
+.draft-badge{display:inline-block;background:var(--gold);color:var(--olive-dark);font-size:.8rem;font-weight:700;padding:.35rem 1rem;border-radius:20px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;font-family:Arial,Helvetica,sans-serif;}
+.subtitle{font-size:1rem;opacity:.85;font-style:italic;max-width:700px;margin:0 auto;}
+.container{max-width:860px;margin:0 auto;padding:2rem 1.5rem 3rem;}
+section{margin-bottom:2.5rem;}
+h2{color:var(--olive-dark);font-size:1.35rem;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--gold-light);}
+h3{color:var(--olive);font-size:1.1rem;margin:1.25rem 0 .75rem;}
+p{margin-bottom:1rem;text-align:justify;}
+.highlight-box{background:var(--gold-pale);border-left:4px solid var(--gold);padding:1rem 1.25rem;border-radius:0 var(--radius) var(--radius) 0;margin:1.25rem 0;font-size:.95rem;}
+.warning-box{background:#fff3e0;border-left:4px solid #e6a817;padding:1rem 1.25rem;border-radius:0 var(--radius) var(--radius) 0;margin:1.25rem 0;font-size:.95rem;}
+.example-box{background:#f0f4e8;border:1px solid var(--border);padding:1rem 1.25rem;border-radius:var(--radius);margin:1.25rem 0;}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.92rem;font-family:Arial,Helvetica,sans-serif;}
+th{background:var(--olive);color:#fff;padding:.7rem .8rem;text-align:left;font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;}
+td{padding:.65rem .8rem;border-bottom:1px solid var(--border);vertical-align:top;}
+tr:nth-child(even){background:var(--gold-pale);}
+tr:hover{background:#eee8d0;}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--border);}
+.letter-tag{display:inline-block;background:var(--olive-light);color:#fff;padding:.15rem .55rem;border-radius:4px;font-family:'Courier New',monospace;font-weight:700;font-size:.9rem;margin:.1rem .15rem;}
+.serial-tag{display:inline-block;background:var(--gold);color:var(--olive-dark);padding:.15rem .55rem;border-radius:4px;font-family:'Courier New',monospace;font-weight:700;font-size:.9rem;margin:.1rem .15rem;}
+.status-active{color:var(--olive);font-weight:700;}
+.status-closed{color:#8b4513;font-weight:700;}
+.status-proposed{color:#b8860b;font-weight:700;font-style:italic;}
+footer{background:var(--olive-dark);color:rgba(255,255,255,.7);text-align:center;padding:1.5rem;font-size:.85rem;font-family:Arial,Helvetica,sans-serif;}
+footer a{color:var(--gold-light);}
+@media(max-width:600px){
+header h1{font-size:1.3rem;}
+.container{padding:1.25rem 1rem 2rem;}
+h2{font-size:1.15rem;}
+body{font-size:15px;}
+table{font-size:.82rem;}
+th,td{padding:.5rem .55rem;}
+}
+@media print{
+header{background:var(--olive-dark)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.draft-badge{border:2px solid var(--olive-dark);}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header role="banner"&gt;
+&lt;div class="draft-badge" aria-label="Статус документа: проект"&gt;DRAFT / ПРОЕКТ&lt;/div&gt;
+&lt;h1&gt;Концепция серий и нумерации коллекционных купюр «Ноль рублей»&lt;/h1&gt;
+&lt;p class="subtitle"&gt;Предложение по формированию единой коллекционной системы — не утверждённая политика&lt;/p&gt;
+&lt;/header&gt;
+&lt;main class="container" role="main"&gt;
+
+&lt;section id="intro"&gt;
+&lt;h2&gt;Введение&lt;/h2&gt;
+&lt;p&gt;Настоящий документ предлагает рассмотреть серии и номера коллекционных купюр «Ноль рублей» не просто как декоративный элемент, а как &lt;strong&gt;инструменты коллекционного бренда&lt;/strong&gt;. Грамотно выстроенная система серий, нумерации и каталогизации способна превратить отдельные выпуски в узнаваемую и востребованную коллекционную линейку.&lt;/p&gt;
+&lt;div class="highlight-box"&gt;
+&lt;strong&gt;Важно:&lt;/strong&gt; Данный документ является проектом (DRAFT) иproposal-предложением. Он не является утверждённой политикой и не содержит данных, которые могут быть сочтены официально подтверждёнными. Все примеры серий и номеров носят иллюстративный характер.
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="section1"&gt;
+&lt;h2&gt;1. Терминология: Коллекция, Серия, Номер&lt;/h2&gt;
+&lt;p&gt;Для создания понятной и воспроизводимой системы необходимо чётко разграничить три ключевых понятия:&lt;/p&gt;
+&lt;div class="table-wrap"&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Термин&lt;/th&gt;&lt;th&gt;Определение&lt;/th&gt;&lt;th&gt;Пример&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Коллекция&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Тематическая группа купюр, объединённых общей идеей или сюжетом&lt;/td&gt;&lt;td&gt;Коллекция «75 лет Великой Победы»&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Серия&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Буквенное обозначение конкретного выпуска или тиража в рамках коллекции&lt;/td&gt;&lt;td&gt;Серия ВП, серия ТТ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Номер&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Уникальный серийный номер внутри серии&lt;/td&gt;&lt;td&gt;ВП 000001, ТТ 000042&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;p&gt;Такое разграничение позволяет исключить путаницу при каталогизации, учёте тиражей и коммуникации с коллекционерами.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section id="section2"&gt;
+&lt;h2&gt;2. Существующие выпуски&lt;/h2&gt;
+&lt;p&gt;Ниже приведён перечень уже существующих выпусков купюр «Ноль рублей» с указанием текущих обозначений серий.&lt;/p&gt;
+&lt;div class="table-wrap"&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Сюжет&lt;/th&gt;&lt;th&gt;Серия&lt;/th&gt;&lt;th&gt;Статус&lt;/th&gt;&lt;th&gt;Примечание&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Танк&lt;/td&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;ТТ&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="status-closed"&gt;Тестовый выпуск&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Зарезервировать и закрыть как исторический тестовый выпуск&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Танк&lt;/td&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;ВП&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="status-active"&gt;Основной выпуск&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Существующий основной выпуск&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Самолёт&lt;/td&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;ВП&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="status-active"&gt;Основной выпуск&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Основной выпуск другого сюжета&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Катюша&lt;/td&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;ВР&lt;/span&gt; (предложение)&lt;/td&gt;&lt;td&gt;&lt;span class="status-proposed"&gt;Не присвоено&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Пример новой серии — предложение, ещё не присвоено&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;div class="highlight-box"&gt;
+&lt;strong&gt;Принцип:&lt;/strong&gt; Не вносить ретроспективные изменения в существующие примечания и обозначения. Серия &lt;span class="letter-tag"&gt;ТТ&lt;/span&gt; (Танк / тестовый выпуск) предлагается зарезервировать и закрыть как исторический тестовый выпуск — без изменения её фактического содержания.
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="section3"&gt;
+&lt;h2&gt;3. Предлагаемая буквенная схема серий&lt;/h2&gt;
+&lt;p&gt;Предлагается двухбуквенная система обозначений серий, где:&lt;/p&gt;
+&lt;ul style="margin:1rem 0 1rem 1.5rem;"&gt;
+&lt;li&gt;&lt;strong&gt;Первая буква&lt;/strong&gt; обозначает тематическую принадлежность (коллекцию);&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Вторая буква&lt;/strong&gt; дифференцирует конкретные выпуски (издания) внутри темы.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Первая буква — темы коллекций&lt;/h3&gt;
+&lt;div class="table-wrap"&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Буква&lt;/th&gt;&lt;th&gt;Тема&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;В&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Великая Победа&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;Г&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Города России&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;И&lt;/span&gt;&lt;/td&gt;&lt;td&gt;История России&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;С&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Сказки&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;Ц&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Цари и императоры&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;П&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Памятные события&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="letter-tag"&gt;Т&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Тестовые выпуски&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;h3&gt;Примеры второй буквы&lt;/h3&gt;
+&lt;p&gt;Вторая буква позволяет создать уникальные комбинации внутри одной темы:&lt;/p&gt;
+&lt;div class="example-box"&gt;
+&lt;p&gt;&lt;span class="letter-tag"&gt;ВР&lt;/span&gt; &lt;span class="letter-tag"&gt;ВС&lt;/span&gt; &lt;span class="letter-tag"&gt;ВТ&lt;/span&gt; &lt;span class="letter-tag"&gt;ВУ&lt;/span&gt; &lt;span class="letter-tag"&gt;ВФ&lt;/span&gt;&lt;/p&gt;
+&lt;p style="margin-top:.5rem;margin-bottom:0;"&gt;Каждая уникальная комбинация отслеживается в реестре. Все приведённые выше буквенные обозначения являются &lt;strong&gt;примерами&lt;/strong&gt;, а не утверждёнными сериями.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="section4"&gt;
+&lt;h2&gt;4. Шестизначная нумерация&lt;/h2&gt;
+&lt;p&gt;Предлагается использовать шестизначные серийные номера вида:&lt;/p&gt;
+&lt;div class="example-box"&gt;
+&lt;p&gt;&lt;span class="serial-tag"&gt;ВР 000001&lt;/span&gt; &lt;span class="serial-tag"&gt;ВР 000002&lt;/span&gt; &lt;span class="serial-tag"&gt;ВР 000003&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;h3&gt;Ключевые принципы&lt;/h3&gt;
+&lt;div class="table-wrap"&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Принцип&lt;/th&gt;&lt;th&gt;Описание&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Максимальный номер&lt;/td&gt;&lt;td&gt;999999 — предел шестизначной нумерации&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Новая серия при новом тираже&lt;/td&gt;&lt;td&gt;При начале нового тиража присваивается новая серия (новая буквенная комбинация)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Уникальность&lt;/td&gt;&lt;td&gt;Избегать дублирования пары «серия + номер» — каждая комбинация уникальна&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="section5"&gt;
+&lt;h2&gt;5. Специальные категории серийных номеров&lt;/h2&gt;
+&lt;p&gt;Предлагается выделить особые серийные номера, которые могут представлять коллекционную ценность:&lt;/p&gt;
+&lt;div class="table-wrap"&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Номер&lt;/th&gt;&lt;th&gt;Категория&lt;/th&gt;&lt;th&gt;Описание&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="serial-tag"&gt;000001&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Первый&lt;/td&gt;&lt;td&gt;Первый номер серии&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="serial-tag"&gt;000007&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Особый&lt;/td&gt;&lt;td&gt;Число 7 — культурно значимое&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="serial-tag"&gt;000075&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Юбилейный&lt;/td&gt;&lt;td&gt;Связан с 75-й годовщиной&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="serial-tag"&gt;000777&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Счастливый&lt;/td&gt;&lt;td&gt;«Счастливая» комбинация&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="serial-tag"&gt;001945&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Исторический&lt;/td&gt;&lt;td&gt;Год окончания Великой Победы&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="serial-tag"&gt;111111&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Повторяющийся&lt;/td&gt;&lt;td&gt;Все цифры совпадают&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="serial-tag"&gt;123456&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Возрастающий&lt;/td&gt;&lt;td&gt;Последовательное возрастание цифр&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;span class="serial-tag"&gt;123321&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Палиндром&lt;/td&gt;&lt;td&gt;Читается одинаково в обе стороны&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;p&gt;Опционально такие номера можно резервировать и продавать отдельно, однако прежде чем вводить платную систему special-номеров, необходимо &lt;strong&gt;оценить фактический потребительский спрос&lt;/strong&gt;.&lt;/p&gt;
+&lt;div class="warning-box" role="alert"&gt;
+&lt;strong&gt;⚠ Важно — иллюстративный характер примеров:&lt;/strong&gt; Примеры совпадения серийных номеров — Танк &lt;span class="serial-tag"&gt;ВП 01945&lt;/span&gt;, Самолёт &lt;span class="serial-tag"&gt;ВП 01945&lt;/span&gt;, Катюша &lt;span class="serial-tag"&gt;ВР 01945&lt;/span&gt; — являются &lt;strong&gt;исключительно иллюстративными&lt;/strong&gt;. Фактическая доступность или занятость конкретных номеров &lt;strong&gt;неизвестна&lt;/strong&gt;. Существующие серии (в частности, Танк / ВП и Самолёт / ВП) могут пересекаться по номерам, поскольку они выпущены до внедрения единой системы. Любой перенос или сопоставление номеров возможно только после аудита действующих реестров.
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="section6"&gt;
+&lt;h2&gt;6. Публичный коллекционный каталог&lt;/h2&gt;
+&lt;p&gt;Предлагается создать публичный каталог, который будет содержать следующую информацию по каждому выпуску:&lt;/p&gt;
+&lt;div class="table-wrap"&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;Поле&lt;/th&gt;&lt;th&gt;Описание&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Лицевая / оборотная сторона&lt;/td&gt;&lt;td&gt;Изображения или описания аверса и реверса купюры&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Дата выпуска&lt;/td&gt;&lt;td&gt;Точная дата или период выпуска&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Серия&lt;/td&gt;&lt;td&gt;Буквенное обозначение серии&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Фактический тираж&lt;/td&gt;&lt;td&gt;Количество выпущенных экземпляров&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Диапазоны номеров&lt;/td&gt;&lt;td&gt;Начальный и конечный серийные номера&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Защитные элементы&lt;/td&gt;&lt;td&gt;Описание защитных и отличительных признаков&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Статус&lt;/td&gt;&lt;td&gt;Активный / Закрытый&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="section7"&gt;
+&lt;h2&gt;7. Три внутренних документа&lt;/h2&gt;
+&lt;p&gt;Для реализации предлагаемой системы необходимо разработать три внутренних документа:&lt;/p&gt;
+&lt;div class="table-wrap"&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;№&lt;/th&gt;&lt;th&gt;Документ&lt;/th&gt;&lt;th&gt;Назначение&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Регламент серий и нумерации&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Правила присвоения серий, нумерации, закрытия и возобновления серий&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Реестр выпущенных купюр&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Учёт всех выпущенных купюр с указанием серий, тиражей, дат&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Реестр коллекционных номеров&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;Учёт специальных и коллекционных номеров, их статус и резервирование&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;div class="warning-box" role="alert"&gt;
+&lt;strong&gt;⚠ Обязательный аудит перед присвоением букв Катюше:&lt;/strong&gt; Перед тем как присвоить буквенное обозначение серии для купюры «Катюша», необходимо провести &lt;strong&gt;аудит всех существующих серий и диапазонов номеров&lt;/strong&gt;. В частности, требуется проверить возможное пересечение номеров между сериями Танк / ВП и Самолёт / ВП, чтобы исключить дублирование серийных номеров в рамках единой нумерации.
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="conclusion"&gt;
+&lt;h2&gt;Заключение&lt;/h2&gt;
+&lt;p&gt;Предлагаемая концепция направлена на то, чтобы превратить «Ноль рублей» в &lt;strong&gt;последовательный и узнаваемый коллекционный бренд&lt;/strong&gt;. Единая система серий, шестизначная нумерация, выделение коллекционных номеров, публичный каталог и три внутренних документа создают основу для устойчивого развития коллекционного направления.&lt;/p&gt;
+&lt;p&gt;Все предложенные буквы, номера и категории являются &lt;strong&gt;иллюстративными примерами&lt;/strong&gt; и подлежат детальной проработке, аудиту существующих данных и утверждению ответственными лицами.&lt;/p&gt;
+&lt;div class="highlight-box"&gt;
+&lt;p style="margin-bottom:0;"&gt;&lt;strong&gt;Статус документа:&lt;/strong&gt; DRAFT / ПРОЕКТ — предложение, не утверждённая политика.&lt;br&gt;
+&lt;strong&gt;Дата публикации:&lt;/strong&gt; Декабрь 2026 г.&lt;br&gt;
+&lt;strong&gt;Примечание:&lt;/strong&gт; Документ не содержит fabrication-деталей и основан исключительно на предоставленной концепции.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer role="contentinfo"&gt;
+&lt;p&gt;«Ноль рублей» — Концепция серий и нумерации &amp;copy; 2026 | DRAFT / ПРОЕКТ&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
